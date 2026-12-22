@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ghumakkad AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="page-bg">
+        <div class="gradient-circle circle-1"></div>
+        <div class="gradient-circle circle-2"></div>
+        <div class="gradient-circle circle-3"></div>
+    </div>
+
+    <main class="app-container">
+
+        <!-- HERO -->
+
+        <section class="hero-section">
+
+            <div class="badge">
+                ✈️ Ghumakkad AI — Intelligent Travel Companion
+            </div>
+
+            <h1>
+                Explore the World.<br>
+                Discover Your Next Journey.
+            </h1>
+
+            <p>
+                Plan your trips with AI or discover Indian destinations
+                that feel like your dream international locations.
+            </p>
+
+        </section>
+
+
+        <!-- FEATURE SELECTOR -->
+
+        <section class="feature-selector">
+
+            <button
+                class="feature-tab active"
+                id="travelTab"
+                onclick="switchFeature('travel')"
+            >
+                <span>✈️</span>
+                <strong>Travel Planner</strong>
+                <small>Plan your complete trip</small>
+            </button>
+
+
+            <button
+                class="feature-tab"
+                id="twinTab"
+                onclick="switchFeature('twin')"
+            >
+                <span>🌍</span>
+                <strong>Destination Twin</strong>
+                <small>Find similar places in India</small>
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- TRAVEL PLANNER -->
+        <!-- ========================= -->
+
+        <section id="travelFeature" class="planner-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Where do you want to go?</h2>
+
+                    <p>
+                        Generate a complete AI-powered travel itinerary.
+                    </p>
+                </div>
+
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    Online
+                </div>
+
+            </div>
+
+
+            <div class="input-area">
+
+                <textarea
+                    id="userInput"
+                    placeholder="Plan a complete 7 days Japan trip from India including flights, hotels and sightseeing..."
+                ></textarea>
+
+                <button id="sendBtn" onclick="sendMessage()">
+
+                    <span id="btnText">Generate Plan</span>
+
+                    <span id="btnLoader" class="loader hidden"></span>
+
+                </button>
+
+            </div>
+
+
+            <div class="quick-prompts">
+
+                <button onclick="setPrompt('Plan a complete 7 days Japan trip from India including flights, hotels and sightseeing.')">
+                    Japan Trip
+                </button>
+
+                <button onclick="setPrompt('Plan a 5 days Dubai trip from India with flights, hotels and sightseeing.')">
+                    Dubai Trip
+                </button>
+
+                <button onclick="setPrompt('Plan a 7 days Thailand trip from India with budget hotels and sightseeing.')">
+                    Thailand Trip
+                </button>
+
+                <button onclick="setPrompt('Give me global flight information.')">
+                    Global Flights
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- DESTINATION TWIN -->
+        <!-- ========================= -->
+
+        <section
+            id="twinFeature"
+            class="planner-card hidden"
+        >
+
+            <div class="card-header">
+
+                <div>
+
+                    <div class="badge">
+                        🌍 Ghumakkad Destination Twin
+                    </div>
+
+                    <h2>Where do you dream of travelling?</h2>
+
+                    <p>
+                        Discover Indian destinations with similar climate,
+                        landscapes and travel experiences.
+                    </p>
+
+                </div>
+
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    Online
+                </div>
+
+            </div>
+
+
+            <div class="twin-form">
+
+                <label for="twinDestination">
+                    International Destination
+                </label>
+
+                <input
+                    type="text"
+                    id="twinDestination"
+                    placeholder="e.g. Switzerland, Bali, Norway, Iceland..."
+                >
+
+
+                <label for="twinPriority">
+                    What kind of similarity are you looking for?
+                </label>
+
+                <select id="twinPriority">
+
+                    <option value="both">
+                        Climate + Landscape + Experience
+                    </option>
+
+                    <option value="climate">
+                        Mainly Climate Similarity
+                    </option>
+
+                    <option value="landscape">
+                        Mainly Landscape Similarity
+                    </option>
+
+                    <option value="experience">
+                        Mainly Travel Experience
+                    </option>
+
+                </select>
+
+
+                <label for="twinMonth">
+                    When are you planning to travel?
+                </label>
+
+                <select id="twinMonth">
+
+                    <option value="">
+                        Select travel month
+                    </option>
+
+                    <option value="January">January</option>
+                    <option value="February">February</option>
+                    <option value="March">March</option>
+                    <option value="April">April</option>
+                    <option value="May">May</option>
+                    <option value="June">June</option>
+                    <option value="July">July</option>
+                    <option value="August">August</option>
+                    <option value="September">September</option>
+                    <option value="October">October</option>
+                    <option value="November">November</option>
+                    <option value="December">December</option>
+
+                </select>
+
+
+                <button
+                    id="twinBtn"
+                    onclick="findDestinationTwin()"
+                >
+
+                    <span id="twinBtnText">
+                        Find My Indian Destination
+                    </span>
+
+                    <span
+                        id="twinBtnLoader"
+                        class="loader hidden"
+                    ></span>
+
+                </button>
+
+            </div>
+
+
+            <div class="quick-prompts">
+
+                <button onclick="setTwinPrompt('Switzerland')">
+                    🇨🇭 Switzerland
+                </button>
+
+                <button onclick="setTwinPrompt('Bali')">
+                    🇮🇩 Bali
+                </button>
+
+                <button onclick="setTwinPrompt('Norway')">
+                    🇳🇴 Norway
+                </button>
+
+                <button onclick="setTwinPrompt('Iceland')">
+                    🇮🇸 Iceland
+                </button>
+
+            </div>
+
+
+            <div
+                id="twinResultSection"
+                class="twin-result-section hidden"
+            >
+
+                <div class="result-header">
+
+                    <div>
+                        <h2>Your Destination Twins</h2>
+
+                        <p>
+                            Indian alternatives for your dream destination.
+                        </p>
+                    </div>
+
+                    <button
+                        class="copy-btn"
+                        onclick="copyTwinResult()"
+                    >
+                        Copy
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="twinResultBox"
+                    class="result-box"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- EXISTING TRAVEL RESULTS -->
+        <!-- ========================= -->
+
+        <section
+            id="resultSection"
+            class="result-section hidden"
+        >
+
+            <div class="result-header">
+
+                <div>
+
+                    <h2>Your AI Travel Plan</h2>
+
+                    <p id="threadInfo">Thread ID: -</p>
+
+                </div>
+
+
+                <div class="result-actions">
+
+                    <button
+                        class="copy-btn"
+                        onclick="copyResult()"
+                    >
+                        Copy
+                    </button>
+
+                    <button
+                        class="download-btn"
+                        onclick="downloadPDF()"
+                    >
+                        Download PDF
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div id="pdfContent" class="pdf-content">
+
+                <h1 class="pdf-title">AI Travel Plan</h1>
+
+                <div id="resultBox" class="result-box"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ERROR -->
+
+        <section
+            id="errorBox"
+            class="error-box hidden"
+        ></section>
+
+
+    </main>
+
+
+    <footer>
+        Built with FastAPI, LangGraph, Groq, PostgreSQL,
+        Tavily, AviationStack and MCP.
+    </footer>
+
+
+    <!-- Markdown Renderer -->
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+
+    <!-- PDF Library -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
+    <!-- Custom JS -->
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>

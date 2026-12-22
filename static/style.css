@@ -1,0 +1,1068 @@
+
+/* =========================================================
+   GHUMAKKAD AI - GLOBAL STYLES
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #07111f;
+    --bg-card: rgba(15, 23, 42, 0.82);
+    --border-color: rgba(148, 163, 184, 0.26);
+    --text-primary: #ffffff;
+    --text-secondary: #94a3b8;
+    --blue: #2563eb;
+    --purple: #7c3aed;
+}
+
+body {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 32%),
+        radial-gradient(circle at top right, rgba(168, 85, 247, 0.18), transparent 28%),
+        linear-gradient(135deg, #07111f 0%, #0f172a 45%, #111827 100%);
+}
+
+.gradient-circle {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(60px);
+    opacity: 0.45;
+}
+
+.circle-1 {
+    width: 300px;
+    height: 300px;
+    background: #2563eb;
+    top: 8%;
+    left: 5%;
+}
+
+.circle-2 {
+    width: 260px;
+    height: 260px;
+    background: #9333ea;
+    top: 20%;
+    right: 8%;
+}
+
+.circle-3 {
+    width: 220px;
+    height: 220px;
+    background: #14b8a6;
+    bottom: 8%;
+    left: 35%;
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.app-container {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 56px 0 30px;
+}
+
+.hero-section {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(16px);
+    color: #c4b5fd;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-section h1 {
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #ffffff, #93c5fd, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-section p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.planner-card,
+.result-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(20px);
+    border-radius: 28px;
+}
+
+.planner-card {
+    padding: 28px;
+}
+
+.card-header,
+.result-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.card-header h2,
+.result-header h2 {
+    font-size: 1.45rem;
+    margin-bottom: 8px;
+}
+
+.card-header p,
+.result-header p {
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(34, 197, 94, 0.12);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 18px #22c55e;
+}
+
+
+/* =========================================================
+   FEATURE SELECTOR
+========================================================= */
+
+.feature-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.feature-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: rgba(15, 23, 42, 0.76);
+    color: #ffffff;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.25s ease;
+}
+
+.feature-tab > span {
+    font-size: 1.8rem;
+}
+
+.feature-tab strong {
+    font-size: 1.1rem;
+}
+
+.feature-tab small {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+.feature-tab:hover {
+    transform: translateY(-3px);
+    border-color: rgba(96, 165, 250, 0.6);
+}
+
+.feature-tab.active {
+    background: linear-gradient(
+        135deg,
+        rgba(37, 99, 235, 0.22),
+        rgba(124, 58, 237, 0.22)
+    );
+    border-color: rgba(129, 140, 248, 0.7);
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.15);
+}
+
+
+/* =========================================================
+   TRAVEL PLANNER INPUT
+========================================================= */
+
+.input-area {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: stretch;
+}
+
+textarea {
+    width: 100%;
+    min-height: 150px;
+    resize: vertical;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 22px;
+    background: rgba(2, 6, 23, 0.64);
+    color: #ffffff;
+    padding: 20px;
+    font-size: 1rem;
+    line-height: 1.6;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+textarea:focus {
+    border-color: rgba(96, 165, 250, 0.85);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+}
+
+textarea::placeholder {
+    color: #64748b;
+}
+
+#sendBtn {
+    min-width: 170px;
+    border: none;
+    border-radius: 22px;
+    padding: 0 24px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 18px 38px rgba(37, 99, 235, 0.35);
+    transition: 0.25s ease;
+}
+
+#sendBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 50px rgba(124, 58, 237, 0.4);
+}
+
+#sendBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================================
+   QUICK PROMPTS
+========================================================= */
+
+.quick-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.quick-prompts button {
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(30, 41, 59, 0.7);
+    color: #dbeafe;
+    border-radius: 999px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.quick-prompts button:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(96, 165, 250, 0.5);
+}
+
+
+/* =========================================================
+   DESTINATION TWIN FORM
+========================================================= */
+
+.twin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.twin-form label {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.twin-form input,
+.twin-form select {
+    width: 100%;
+    min-height: 56px;
+    padding: 15px 18px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 15px;
+    background: rgba(2, 6, 23, 0.72);
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.twin-form input:focus,
+.twin-form select:focus {
+    border-color: rgba(96, 165, 250, 0.85);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.twin-form input::placeholder {
+    color: #64748b;
+}
+
+.twin-form select option {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+#twinBtn {
+    width: 100%;
+    min-height: 58px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0891b2, #2563eb, #7c3aed);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.25);
+    transition: 0.25s ease;
+}
+
+#twinBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.35);
+}
+
+#twinBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================================
+   RESULT SECTION
+========================================================= */
+
+.result-section {
+    margin-top: 26px;
+    padding: 28px;
+}
+
+.result-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.copy-btn,
+.download-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-weight: 800;
+    transition: 0.25s ease;
+}
+
+.copy-btn {
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(15, 23, 42, 0.9);
+    color: #ffffff;
+}
+
+.copy-btn:hover {
+    background: rgba(59, 130, 246, 0.22);
+}
+
+.download-btn {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #ffffff;
+    box-shadow: 0 12px 30px rgba(34, 197, 94, 0.25);
+}
+
+.download-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 36px rgba(34, 197, 94, 0.35);
+}
+
+
+/* =========================================================
+   TRAVEL RESULT / PDF
+========================================================= */
+
+.pdf-content {
+    background: #ffffff;
+    color: #111827;
+    border-radius: 22px;
+    padding: 28px;
+}
+
+.pdf-title {
+    display: none;
+    color: #111827;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.result-box {
+    background: #ffffff;
+    color: #1f2937;
+    border: none;
+    padding: 0;
+    white-space: normal;
+    overflow-x: auto;
+}
+
+.result-box h1,
+.result-box h2,
+.result-box h3 {
+    color: #0f172a;
+    margin-top: 26px;
+    margin-bottom: 12px;
+    line-height: 1.25;
+    font-weight: 800;
+}
+
+.result-box h1:first-child,
+.result-box h2:first-child,
+.result-box h3:first-child {
+    margin-top: 0;
+}
+
+.result-box h1 {
+    font-size: 2rem;
+    border-bottom: 3px solid #2563eb;
+    padding-bottom: 10px;
+}
+
+.result-box h2 {
+    font-size: 1.45rem;
+    border-left: 5px solid #2563eb;
+    padding: 10px 12px;
+    background: #eff6ff;
+    border-radius: 10px;
+}
+
+.result-box h3 {
+    font-size: 1.15rem;
+    color: #1d4ed8;
+}
+
+.result-box p {
+    margin-bottom: 14px;
+    line-height: 1.75;
+    color: #374151;
+}
+
+.result-box ul,
+.result-box ol {
+    margin: 10px 0 18px 24px;
+    color: #374151;
+}
+
+.result-box li {
+    margin-bottom: 8px;
+    line-height: 1.65;
+}
+
+.result-box strong {
+    color: #111827;
+    font-weight: 800;
+}
+
+.result-box hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 24px 0;
+}
+
+.result-box table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    color: #374151;
+}
+
+.result-box th,
+.result-box td {
+    border: 1px solid #e5e7eb;
+    padding: 10px;
+    text-align: left;
+}
+
+.result-box th {
+    background: #eff6ff;
+    color: #111827;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   DESTINATION TWIN RESULTS
+========================================================= */
+
+.twin-result-section {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.twin-result-section .result-header {
+    margin-bottom: 22px;
+}
+
+.twin-result-section .result-box {
+    background: transparent;
+    color: #ffffff;
+    overflow: visible;
+}
+
+
+/* International destination summary */
+
+.twin-summary {
+    padding: 24px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        rgba(37, 99, 235, 0.13),
+        rgba(124, 58, 237, 0.13)
+    );
+}
+
+.twin-summary-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #93c5fd;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.twin-summary h2 {
+    color: #ffffff;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 12px;
+}
+
+.twin-summary p {
+    color: #cbd5e1;
+    line-height: 1.75;
+}
+
+.twin-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.twin-meta span {
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #dbeafe;
+    font-size: 0.85rem;
+}
+
+
+/* Recommendation heading */
+
+.twin-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.twin-section-heading h2 {
+    color: #ffffff;
+    font-size: 1.45rem;
+    margin-bottom: 7px;
+}
+
+.twin-section-heading p {
+    color: #94a3b8;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.twin-count {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    color: #86efac;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+
+/* Recommendation cards */
+
+.twin-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.twin-card {
+    min-width: 0;
+    padding: 22px;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(30, 41, 59, 0.95),
+        rgba(15, 23, 42, 0.96)
+    );
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.twin-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(96, 165, 250, 0.5);
+}
+
+.twin-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.twin-card-heading {
+    min-width: 0;
+}
+
+.twin-rank {
+    color: #93c5fd;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.twin-card h3 {
+    color: #ffffff;
+    font-size: 1.35rem;
+    margin: 7px 0;
+}
+
+.twin-location {
+    color: #94a3b8;
+    font-size: 0.88rem;
+}
+
+.twin-score {
+    flex-shrink: 0;
+    color: #86efac;
+    font-size: 1.55rem;
+    font-weight: 900;
+    text-align: right;
+}
+
+.twin-score small {
+    display: block;
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 0.68rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.twin-description {
+    color: #cbd5e1;
+    font-size: 0.91rem;
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+
+/* Similarity scores */
+
+.twin-score-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.twin-score-row {
+    min-width: 0;
+}
+
+.twin-score-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    color: #cbd5e1;
+    font-size: 0.84rem;
+}
+
+.twin-score-label strong {
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.twin-progress {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(71, 85, 105, 0.65);
+}
+
+.twin-progress div {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6);
+    transition: width 0.5s ease;
+}
+
+
+/* Destination tags */
+
+.twin-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 20px;
+}
+
+.twin-tags span {
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.13);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    color: #bfdbfe;
+    font-size: 0.75rem;
+    text-transform: capitalize;
+}
+
+
+/* Matching methodology */
+
+.twin-disclaimer {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    color: #94a3b8;
+    font-size: 0.83rem;
+    line-height: 1.7;
+}
+
+.twin-disclaimer strong {
+    color: #cbd5e1;
+}
+
+
+/* =========================================================
+   ERRORS AND LOADERS
+========================================================= */
+
+.error-box {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(239, 68, 68, 0.13);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #fecaca;
+    line-height: 1.5;
+}
+
+.loader {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.85s linear infinite;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 30px 16px 40px;
+    font-size: 0.92rem;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+
+    body {
+        background: #ffffff;
+    }
+
+    .planner-card,
+    .hero-section,
+    .feature-selector,
+    footer,
+    .result-actions,
+    #threadInfo {
+        display: none;
+    }
+
+    .result-section {
+        box-shadow: none;
+        border: none;
+        background: #ffffff;
+    }
+
+    .pdf-title {
+        display: block;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 760px) {
+
+    .app-container {
+        padding-top: 34px;
+    }
+
+    .planner-card,
+    .result-section {
+        padding: 20px;
+        border-radius: 22px;
+    }
+
+    .card-header,
+    .result-header {
+        flex-direction: column;
+    }
+
+    .feature-selector {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .feature-tab {
+        padding: 18px;
+    }
+
+    .input-area {
+        grid-template-columns: 1fr;
+    }
+
+    #sendBtn {
+        min-height: 56px;
+    }
+
+    .hero-section p {
+        font-size: 1rem;
+    }
+
+    .result-actions {
+        width: 100%;
+    }
+
+    .copy-btn,
+    .download-btn {
+        flex: 1;
+    }
+
+    .pdf-content {
+        padding: 20px;
+    }
+
+    .twin-form input,
+    .twin-form select {
+        font-size: 0.95rem;
+    }
+
+    #twinBtn {
+        min-height: 54px;
+    }
+
+    .twin-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .twin-summary {
+        padding: 19px;
+    }
+
+    .twin-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .twin-card {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .app-container {
+        width: calc(100% - 20px);
+    }
+
+    .planner-card,
+    .result-section {
+        padding: 16px;
+    }
+
+    .twin-card-top {
+        flex-direction: column;
+    }
+
+    .twin-score {
+        text-align: left;
+    }
+
+    .twin-meta {
+        gap: 7px;
+    }
+
+    .twin-meta span {
+        font-size: 0.78rem;
+    }
+
+}
+
+
+
+/* ==========================================
+   FIX: DESTINATION TWIN HEADING COLORS
+========================================== */
+
+/* Remove inherited travel-result heading styles */
+.twin-result-section .result-box h1,
+.twin-result-section .result-box h2,
+.twin-result-section .result-box h3 {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* International destination title */
+.twin-result-section .twin-summary h2 {
+    color: #ffffff !important;
+    font-size: 2rem;
+    margin: 0 0 14px;
+}
+
+/* Recommendation section title */
+.twin-result-section .twin-section-heading h2 {
+    color: #ffffff !important;
+    font-size: 1.45rem;
+    margin: 0 0 7px;
+}
+
+/* Destination card titles */
+.twin-result-section .twin-card h3 {
+    color: #ffffff !important;
+    margin: 7px 0;
+}
+
+/* Improve location and description readability */
+.twin-result-section .twin-location,
+.twin-result-section .twin-description {
+    color: #cbd5e1 !important;
+}
+
+/* Keep summary text readable */
+.twin-result-section .twin-summary p {
+    color: #cbd5e1 !important;
+}

@@ -13,7 +13,6 @@ from langchain_groq import ChatGroq
 os.environ["SSL_CERT_FILE"] = certifi.where()
 os.environ["REQUESTS_CA_BUNDLE"] = certifi.where()
 
-# Load environment variables
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
@@ -21,21 +20,15 @@ TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
 AVIATION_STACK_API_KEY = os.getenv("AVIATIONSTACK_API_KEY")
 OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-
 IS_VERCEL = os.getenv("VERCEL") == "1"
 
 if not GROQ_API_KEY:
     raise ValueError("GROQ_API_KEY is missing. Add it to your deployment environment variables.")
-
 if not TAVILY_API_KEY:
     raise ValueError("TAVILY_API_KEY is missing. Add it to your deployment environment variables.")
 
-llm = ChatGroq(
-    model="openai/gpt-oss-120b",
-    api_key=GROQ_API_KEY
-)
+llm = ChatGroq(model="openai/gpt-oss-120b", api_key=GROQ_API_KEY)
 
-# Resolve uvx only for local MCP subprocesses.
 UVX_PATH = shutil.which("uvx")
 if not UVX_PATH:
     uv_path = shutil.which("uv")
@@ -47,8 +40,6 @@ if not UVX_PATH:
 
 WEATHER_SERVER_PATH = BASE_DIR / "custom_weather_mcp_server.py"
 
-# Vercel serverless functions cannot reliably spawn persistent stdio MCP
-# subprocesses. Keep remote Tavily MCP there and use OpenWeather HTTP API.
 mcp_servers = {
     "tavily": {
         "transport": "streamable_http",
@@ -58,9 +49,7 @@ mcp_servers = {
 
 if not IS_VERCEL:
     if not UVX_PATH:
-        raise FileNotFoundError(
-            "uvx executable not found. Install uv and ensure uvx is available in PATH."
-        )
+        raise FileNotFoundError("uvx executable not found. Install uv and ensure uvx is available in PATH.")
     if not WEATHER_SERVER_PATH.exists():
         raise FileNotFoundError(f"Weather MCP server not found: {WEATHER_SERVER_PATH}")
 
@@ -88,7 +77,6 @@ async def get_all_tools():
     return tools
 
 
-# Tavily and Aviation tools
 search_tool = None
 aviation_tools = {}
 _mcp_initialized = False
@@ -96,7 +84,6 @@ _mcp_initialized = False
 
 async def initialize_mcp():
     global search_tool, aviation_tools, _mcp_initialized
-
     if _mcp_initialized:
         return
 
@@ -110,8 +97,7 @@ async def initialize_mcp():
         raise RuntimeError("Tavily search tool was not found.")
 
     aviation_tools = {
-        tool.name: tool
-        for tool in tools
+        tool.name: tool for tool in tools
         if tool.name not in ("tavily_search", "get_current_weather", "get_forecast")
     }
     _mcp_initialized = True
@@ -128,34 +114,27 @@ async def aviation_mcp_call(tool_name: str, tool_args: dict = None):
             "Live AviationStack MCP tools are not enabled on this Vercel deployment. "
             "Flight guidance can still be generated, but live aviation API data is unavailable."
         )
-
     await initialize_mcp()
     tool = aviation_tools.get(tool_name)
     if tool is None:
-        raise ValueError(
-            f"Aviation tool '{tool_name}' not found. Available tools: {list(aviation_tools.keys())}"
-        )
+        raise ValueError(f"Aviation tool '{tool_name}' not found. Available tools: {list(aviation_tools.keys())}")
     return await tool.ainvoke(tool_args or {})
 
 
-# Weather tools
 weather_tool = None
 forecast_tool = None
 
 
 async def initialize_weather_tools():
     global weather_tool, forecast_tool
-
     if IS_VERCEL:
         return
-
     if weather_tool is not None and forecast_tool is not None:
         return
 
     tools = await client.get_tools()
     weather_tool = next((t for t in tools if t.name == "get_current_weather"), None)
     forecast_tool = next((t for t in tools if t.name == "get_forecast"), None)
-
     if weather_tool is None or forecast_tool is None:
         raise RuntimeError("Weather MCP tools could not be initialized.")
 
@@ -166,13 +145,14 @@ def _openweather_get(endpoint: str, city: str):
 
     response = requests.get(
         f"https://api.openweathermap.org/data/2.5/{endpoint}",
-        params={
-            "q": city,
-            "appid": OPENWEATHER_API_KEY,
-            "units": "metric"
-        },
+        params={"q": city, "appid": OPENWEATHER_API_KEY, "units": "metric"},
         timeout=15
     )
+    if response.status_code == 404:
+        raise ValueError(
+            f"OpenWeather could not find '{city}'. Please enter a city name "
+            "(for example, Seoul instead of South Korea)."
+        )
     response.raise_for_status()
     return response.json()
 
@@ -188,7 +168,6 @@ async def weather_mcp_search(city: str):
             "condition": data["weather"][0]["description"],
             "wind_speed": data.get("wind", {}).get("speed")
         }
-
     await initialize_weather_tools()
     return await weather_tool.ainvoke({"city": city})
 
@@ -204,19 +183,28 @@ async def forecast_mcp_search(city: str):
                 "weather": item.get("weather", [{}])[0].get("description")
             })
         return {"city": data.get("city", {}).get("name", city), "forecast": forecast}
-
     await initialize_weather_tools()
     return await forecast_tool.ainvoke({"city": city})
 
 
-# Destination extractor
 def extract_destination(query: str):
     prompt = f"""
-Extract only the destination city or country from the travel request.
-Return only the destination name, without explanation.
+Identify the travel destination for a weather lookup.
+
+Rules:
+- If the user names a city, return that city.
+- If the user names only a country, return its capital city because the weather API requires a city.
+- If the user names a region or island, return its best-known main city.
+- Return only one city name, with no explanation.
+- Examples:
+  "South Korea for 3 days" -> Seoul
+  "Japan trip" -> Tokyo
+  "Switzerland holiday" -> Bern
+  "Paris for a week" -> Paris
 
 Travel request:
 {query}
 """
     response = llm.invoke(prompt)
-    return response.content.strip()
+    destination = response.content.strip().strip('"').strip("'")
+    return destination.splitlines()[0].strip()

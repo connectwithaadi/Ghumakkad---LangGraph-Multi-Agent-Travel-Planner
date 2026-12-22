@@ -2,6 +2,14 @@
 
 **Plan your next journey with AI, or discover Indian destinations that feel like your dream international location.**
 
+<p align="center">
+  <a href="https://ghumakkad-lang-graph-multi-agent-tr.vercel.app/"><strong>🚀 Live Demo — Try Ghumakkad AI</strong></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/ghumakkad-travel-planner.png" alt="Ghumakkad AI Travel Planner interface" width="85%">
+</p>
+
 Ghumakkad AI is an AI-powered travel companion built with **FastAPI, LangGraph, Groq, MCP, Tavily, OpenWeather and PostgreSQL**. It combines a multi-agent travel-planning workflow with a separate **Destination Twin** recommendation engine.
 
 ---
@@ -45,6 +53,18 @@ The engine analyses the international destination and compares it with curated I
 You can also prioritise climate, landscape or experience matching.
 
 **Note:** Similarity scores are qualitative comparisons based on curated destination tags. They are not measured climate scores, live weather comparisons or guarantees that two destinations will feel identical.
+
+---
+
+## 🖥️ Application Screenshots
+
+### Travel Planner
+![Ghumakkad AI — Travel Planner](docs/screenshots/ghumakkad-travel-planner.png)
+
+### Destination Twin
+![Ghumakkad AI — Destination Twin](docs/screenshots/ghumakkad-destination-twin.png)
+
+[Open the live application](https://ghumakkad-lang-graph-multi-agent-tr.vercel.app/)
 
 ---
 
